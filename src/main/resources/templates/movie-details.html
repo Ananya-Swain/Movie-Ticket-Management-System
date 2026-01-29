@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Movie Details</title>
+</head>
+<body>
+
+<h1 th:text="${movie.title}"></h1>
+<p>Genre: <span th:text="${movie.genre}"></span></p>
+<p>Duration: <span th:text="${movie.duration}"></span> mins</p>
+
+<h2>Available Shows</h2>
+
+<p th:if="${error}" style="color:red; font-weight:bold;">
+    <span th:text="${error}"></span>
+</p>
+
+
+<table border="1" cellpadding="8">
+    <tr>
+        <th>Show Time</th>
+        <th>Price</th>
+        <th>Action</th>
+    </tr>
+    <tr th:each="show : ${movie.shows}">
+        <td th:text="${show.showTime}"></td>
+        <td>₹ <span th:text="${show.ticketPrice}"></span></td>
+        <td>Available: <span th:text="${show.availableSeats}"></span></td>
+        <td>
+            <form th:action="@{/book}" method="post">
+                <input type="hidden" name="showId" th:value="${show.id}">
+                <input type="number" name="seats" min="1" required>
+                <button type="submit">Book</button>
+            </form>
+        </td>
+    </tr>
+</table>
+
+<br>
+<a href="/">⬅ Back to Home</a>
+
+</body>
+</html>

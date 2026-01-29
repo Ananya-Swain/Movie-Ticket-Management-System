@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Movie Ticket Booking</title>
+    <style>
+        body { font-family: Arial; padding: 20px; }
+        .movie { border: 1px solid #ccc; padding: 15px; margin-bottom: 10px; }
+        a { text-decoration: none; color: blue; }
+    </style>
+</head>
+<body>
+
+<h1>🎬 Available Movies</h1>
+
+<div th:each="movie : ${movies}" class="movie">
+    <h2 th:text="${movie.title}"></h2>
+    <p>Genre: <span th:text="${movie.genre}"></span></p>
+    <p>Duration: <span th:text="${movie.duration}"></span> mins</p>
+    <p>Rating: <span th:text="${movie.rating}"></span>/10</p>
+    <a th:href="@{/movie/{id}(id=${movie.id})}">View Shows</a>
+</div>
+
+</body>
+</html>
